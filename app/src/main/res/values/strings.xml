@@ -229,9 +229,19 @@
 
     <!-- 关于 -->
     <string name="about_title">关于辩论教练</string>
-    <string name="about_message">辩论教练 0.2.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
+    <string name="about_message">辩论教练 0.3.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
     <string name="home_search_hint">在辩题库里搜索，例如：兼职</string>
     <string name="topic_mine_tag">我添加的 · 长按可删除</string>
     <string name="topic_copy">复制辩题</string>
     <string name="topic_copied">辩题已复制</string>
+
+    <!-- v0.3 补 -->
+    <string name="detail_view_report">查看复盘报告</string>
+    <string name="detail_toolbar_menu_report">复盘报告</string>
+    <string name="stats_flaw_times">%1$d 次</string>
+    <string name="stats_score_none">—</string>
+    <string name="stats_avg_format">%1$s 分</string>
+    <string name="recent_meta_done">%1$s · 已复盘 %2$d 分</string>
+    <string name="recent_meta_ongoing">%1$s · 进行中</string>
+    <string name="history_date_format">%1$s · %2$s</string>
 </resources>
