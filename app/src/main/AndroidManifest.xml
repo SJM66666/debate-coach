@@ -39,6 +39,16 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".OnboardingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".HistoryActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
