@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">辩论教练</string>
+
+    <!-- 通用 -->
+    <string name="action_search">搜索</string>
+    <string name="action_finish">结束并复盘</string>
+    <string name="action_delete">删除</string>
+    <string name="menu_ai_settings">AI 设置</string>
+    <string name="menu_stats">数据统计</string>
+    <string name="menu_handbook">谬误手册</string>
+    <string name="menu_about">关于</string>
+    <string name="retry">重试</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+
+    <!-- 首页 -->
+    <string name="home_subtitle">选一个辩题，让 AI 站在你的对面</string>
+    <string name="home_quick_hint">输入一个辩题，例如：大学生应该尽早兼职</string>
+    <string name="home_start">开始辩论</string>
+    <string name="home_random">随机抽题</string>
+    <string name="home_ai_off">AI 教练尚未连接，点这里去配置</string>
+    <string name="home_ai_on">AI 教练已连接：%1$s</string>
+    <string name="section_topics">辩题库</string>
+    <string name="section_recent">最近对局</string>
+    <string name="cat_all">全部</string>
+    <string name="cat_campus">校园</string>
+    <string name="cat_society">社会</string>
+    <string name="cat_tech">科技</string>
+    <string name="cat_life">生活</string>
+    <string name="cat_value">价值</string>
+    <string name="topic_add">＋ 自定义辩题</string>
+    <string name="topic_add_dialog_title">添加自定义辩题</string>
+    <string name="topic_add_field_title">辩题（例如：大学生应该尽早实习）</string>
+    <string name="topic_add_field_hint">补充一句背景或切入点（可不填）</string>
+    <string name="topic_add_field_category">类别</string>
+    <string name="topic_add_need_title">请先写下辩题</string>
+    <string name="topic_added">已添加到辩题库</string>
+    <string name="topic_duplicate">辩题库里已经有这个辩题了</string>
+    <string name="topic_delete_title">删除自定义辩题</string>
+    <string name="topic_delete_msg">确定删除「%1$s」吗？已有的对局记录不受影响。</string>
+    <string name="topic_deleted">已删除</string>
+    <string name="topic_builtin_locked">内置辩题不能删除</string>
+    <string name="topics_empty">这个类别下还没有辩题，换一个类别或添加自定义辩题</string>
+    <string name="recent_empty">还没有对局记录，选一个辩题开始第一场吧</string>
+    <string name="view_all_history">全部历史</string>
+    <string name="quick_history">历史记录</string>
+    <string name="quick_handbook">谬误手册</string>
+    <string name="quick_stats">数据统计</string>
+    <string name="random_dialog_title">随机抽到一个辩题</string>
+    <string name="random_go">用它开始辩论</string>
+    <string name="random_again">换一个</string>
+    <string name="random_empty">辩题库是空的，先添加一个自定义辩题吧</string>
+
+    <!-- 开始辩论 -->
+    <string name="title_new_debate">开始辩论</string>
+    <string name="label_topic">辩题</string>
+    <string name="new_debate_topic_hint">写下你们要辩的话题</string>
+    <string name="label_side">你的立场</string>
+    <string name="label_side_desc">辩题写成肯定句，正方支持它，反方反对它</string>
+    <string name="side_pro">正方 · 支持</string>
+    <string name="side_pro_desc">为这个辩题辩护</string>
+    <string name="side_con">反方 · 反对</string>
+    <string name="side_con_desc">反驳这个辩题</string>
+    <string name="label_mode">对练模式</string>
+    <string name="mode_duel">人机对战</string>
+    <string name="mode_duel_desc">你一句我一句：你发言，AI 站在对立面反驳并点评漏洞</string>
+    <string name="mode_spar">AI 互搏</string>
+    <string name="mode_spar_desc">AI 轮换正反方自动攻防，你在旁边观战学思路</string>
+    <string name="label_level">对手强度</string>
+    <string name="level_easy">入门</string>
+    <string name="level_standard">标准</string>
+    <string name="level_hard">硬核</string>
+    <string name="btn_enter_debate">进入辩论场</string>
+    <string name="new_debate_need_topic">请先填写辩题</string>
+    <string name="new_debate_short_topic">辩题太短了，至少写 4 个字</string>
+
+    <!-- 辩论场 -->
+    <string name="title_debate">辩论场</string>
+    <string name="debate_side_pro">正方</string>
+    <string name="debate_side_con">反方</string>
+    <string name="debate_tag_user_pro">你 · 正方</string>
+    <string name="debate_tag_user_con">你 · 反方</string>
+    <string name="debate_tag_ai_pro">AI 教练 · 正方</string>
+    <string name="debate_tag_ai_con">AI 教练 · 反方</string>
+    <string name="debate_meta">%1$s · %2$s · %3$s</string>
+    <string name="debate_meta_duel">你持%1$s · %2$s · 第 %3$d 轮</string>
+    <string name="debate_meta_spar">AI 互搏 · %1$s · 第 %2$d 轮</string>
+    <string name="debate_round_label">第 %1$d 轮</string>
+    <string name="debate_input_hint">说说你的观点，或反驳对方…</string>
+    <string name="debate_send">发送</string>
+    <string name="debate_thinking">AI 教练正在思考…</string>
+    <string name="debate_first_hint">先亮出你的核心观点，再给一条理由或例子（不少于 10 个字）。</string>
+    <string name="debate_short_msg">再多说一点吧，至少 10 个字</string>
+    <string name="debate_end_confirm_title">结束本场辩论？</string>
+    <string name="debate_end_confirm_msg">结束后 AI 教练会为整场表现打分并写复盘报告。</string>
+    <string name="debate_end_confirm_ok">结束并复盘</string>
+    <string name="debate_end_empty">还没有可复盘的内容，先完成一轮发言吧</string>
+    <string name="debate_reviewing">教练正在写复盘报告…</string>
+    <string name="debate_review_offline">复盘需要联网让 AI 教练打分，请检查网络后重试</string>
+    <string name="debate_spar_next">请%1$s发言</string>
+    <string name="debate_spar_busy">AI 正在组织发言…</string>
+    <string name="debate_spar_hint">AI 会轮流扮演正反方，每次点一下推进一轮</string>
+    <string name="debate_spar_opening">正方开篇立论</string>
+    <string name="debate_spar_first">点击下方按钮，让 AI 正方先开篇立论</string>
+    <string name="flaw_label">漏洞点评</string>
+    <string name="tip_prefix">教练提示：%1$s</string>
+    <string name="err_ai_failed">AI 处理失败</string>
+    <string name="err_send_failed">这条没发出去：%1$s</string>
+    <string name="debate_input_kept">你刚才写的还在输入框里，可以直接重试。</string>
+
+    <!-- 复盘 -->
+    <string name="title_report">复盘报告</string>
+    <string name="report_total">总分</string>
+    <string name="report_dim_logic">逻辑严谨</string>
+    <string name="report_dim_rebuttal">反驳质量</string>
+    <string name="report_dim_evidence">论据支撑</string>
+    <string name="report_dim_expression">表达清晰</string>
+    <string name="report_strengths">做得好的地方</string>
+    <string name="report_improve">可以改进的地方</string>
+    <string name="report_spar_strengths">双方亮点</string>
+    <string name="report_spar_improve">值得你借鉴的攻防要点</string>
+    <string name="report_flaws">本场被指出的漏洞</string>
+    <string name="report_no_flaws">这一场没有被指出明显漏洞，论证很稳。</string>
+    <string name="report_view_transcript">查看完整对话</string>
+    <string name="report_again">再来一局</string>
+    <string name="report_home">返回首页</string>
+    <string name="report_spar_note">本场为 AI 互搏，评分为双方整体表现</string>
+    <string name="report_failed">复盘生成失败：%1$s</string>
+    <string name="report_loading">正在生成复盘…</string>
+    <string name="report_tap_flaw_hint">点漏洞可查看对应谬误的解释与反驳方法</string>
+
+    <!-- 历史 -->
+    <string name="title_history">历史记录</string>
+    <string name="history_search_hint">搜索辩题或对话关键词</string>
+    <string name="history_filter_all">全部</string>
+    <string name="history_filter_done">已复盘</string>
+    <string name="history_filter_ongoing">进行中</string>
+    <string name="history_empty">还没有对局记录，去首页选一个辩题开始第一场吧</string>
+    <string name="history_no_result">没有找到相关对局，换个关键词试试</string>
+    <string name="history_ongoing">进行中</string>
+    <string name="history_done">已复盘 · %1$d 分</string>
+    <string name="history_mode_duel">人机对战</string>
+    <string name="history_mode_spar">AI 互搏</string>
+    <string name="history_continue">继续这场对局</string>
+    <string name="history_delete_title">删除这场对局</string>
+    <string name="history_delete_msg">会同时删除这场对局的全部发言、漏洞记录和复盘报告。</string>
+    <string name="history_deleted">已删除</string>
+
+    <!-- 回放 -->
+    <string name="title_session_detail">对局回放</string>
+    <string name="detail_empty">这场对局还没有发言</string>
+
+    <!-- 谬误手册 -->
+    <string name="title_handbook">谬误手册</string>
+    <string name="handbook_search_hint">搜索谬误名称或关键词，例如：以偏概全</string>
+    <string name="handbook_sub">认识 %1$d 种常见论证漏洞，看懂 AI 教练为什么这样点评</string>
+    <string name="handbook_empty">没有找到相关谬误，换个关键词试试</string>
+    <string name="handbook_label_def">是什么</string>
+    <string name="handbook_label_example">例子</string>
+    <string name="handbook_label_counter">怎么反驳</string>
+    <string name="handbook_close">知道了</string>
+
+    <!-- 统计 -->
+    <string name="title_stats">数据统计</string>
+    <string name="stats_total">对局总数</string>
+    <string name="stats_done">已复盘</string>
+    <string name="stats_avg">平均分</string>
+    <string name="stats_flaw_top">高频漏洞 TOP</string>
+    <string name="stats_dim_avg">各维度平均分</string>
+    <string name="stats_empty">还没有已复盘的对局，打完一场就能看到统计</string>
+    <string name="stats_flaws_none">还没有被指出过漏洞</string>
+    <string name="stats_unit_session">场</string>
+
+    <!-- 搜索 -->
+    <string name="title_search">搜索</string>
+    <string name="search_hint">搜辩题、对局、谬误</string>
+    <string name="search_tip">输入关键词开始搜索，例如「兼职」「以偏概全」</string>
+    <string name="search_topics">辩题</string>
+    <string name="search_sessions">对局</string>
+    <string name="search_handbook">谬误手册</string>
+    <string name="search_empty">没有找到相关内容，换个关键词试试</string>
+
+    <!-- 引导 -->
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_title1">① 选辩题，选立场</string>
+    <string name="onboarding_desc1">从内置辩题库挑一个，也可以自己写；选择你站正方还是反方。</string>
+    <string name="onboarding_title2">② AI 站在对面和你交锋</string>
+    <string name="onboarding_desc2">你发言后，AI 教练一边以对方立场反驳，一边指出你论证里的漏洞；也可以看 AI 自己轮换正反方互搏。</string>
+    <string name="onboarding_title3">③ 复盘评分，越辩越稳</string>
+    <string name="onboarding_desc3">结束后生成总分、四维评分和改进建议，所有对局都存在本机，随时回看。</string>
+    <string name="onboarding_demo">加载示例数据体验</string>
+    <string name="onboarding_start">开始使用</string>
+    <string name="onboarding_demo_done">已加载一场示例对局</string>
+
+    <!-- AI 设置 -->
+    <string name="title_ai_settings">AI 设置</string>
+    <string name="ai_settings_desc">辩论教练的反驳、漏洞点评、复盘评分必须联网调用在线大模型。接口需为 OpenAI 兼容格式，配置只存在本机。点下面的常用服务可以一键填入地址和模型，再填上自己的 API Key；填完点「测试连接」确认能用再保存。</string>
+    <string name="ai_state_ready">当前：已配置 %1$s，联网后 AI 功能可用</string>
+    <string name="ai_state_local">当前：尚未配置 AI 教练</string>
+    <string name="ai_preset_label">常用服务（点一下自动填入地址和模型）</string>
+    <string name="ai_preset_filled">已填入 %1$s：模型 %2$s（%3$s）</string>
+    <string name="ai_vision_yes">纯文本对话可用</string>
+    <string name="ai_vision_no">纯文本对话可用</string>
+    <string name="ai_field_base">接口地址</string>
+    <string name="ai_field_model">模型名</string>
+    <string name="ai_field_key">API Key（只存在本机）</string>
+    <string name="ai_save">保存配置</string>
+    <string name="ai_saved">已保存</string>
+    <string name="ai_cleared">已清除 AI 配置</string>
+    <string name="ai_need_all">请把接口地址、模型名和 API Key 都填完整</string>
+    <string name="ai_clear">清除配置</string>
+    <string name="ai_test">测试连接</string>
+    <string name="ai_testing">正在测试…（最多 20 秒）</string>
+    <string name="ai_test_need">先把地址、模型名和 API Key 填完再测试</string>
+    <string name="ai_test_ok">连接成功：%1$s 响应 %2$d 毫秒，可以正常使用</string>
+    <string name="ai_test_fail">测试失败：%1$s</string>
+    <string name="ai_net_offline">当前没有网络，无法测试连接。请检查 WLAN 或数据网络。</string>
+
+    <!-- AI 弹窗 -->
+    <string name="ai_offline_title">AI 功能需要联网</string>
+    <string name="ai_offline_msg">未识别到网络，请检查 WLAN 或数据网络是否正常连接后重试。断网时仍可浏览辩题库、谬误手册与历史记录。</string>
+    <string name="ai_unconfigured_title">还没有配置 AI 教练</string>
+    <string name="ai_unconfigured_msg">AI 反驳、漏洞点评和复盘评分都需要调用在线大模型。去「AI 设置」选一个常用服务并填入你的 API Key 即可使用。</string>
+    <string name="ai_unconfigured_go">去 AI 设置</string>
+    <string name="ai_failed_title">AI 处理失败</string>
+    <string name="ai_failed_msg">原因：%1$s\n\n可以到「AI 设置」点「测试连接」核对地址、模型名和 Key，然后重试。</string>
+    <string name="ai_ok_btn">知道了</string>
+
+    <!-- 关于 -->
+    <string name="about_title">关于辩论教练</string>
+    <string name="about_message">辩论教练 0.1.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
+    <string name="home_search_hint">在辩题库里搜索，例如：兼职</string>
+    <string name="topic_mine_tag">我添加的 · 长按可删除</string>
+    <string name="topic_copy">复制辩题</string>
+    <string name="topic_copied">辩题已复制</string>
+</resources>
