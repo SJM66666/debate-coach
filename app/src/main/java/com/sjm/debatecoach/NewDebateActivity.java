@@ -28,6 +28,11 @@ public class NewDebateActivity extends AppCompatActivity {
     private TextInputEditText etTopic;
     private MaterialCardView cardPro;
     private MaterialCardView cardCon;
+    private MaterialCardView cardModeDuel;
+    private MaterialCardView cardModeSpar;
+    private android.view.View llSide;
+    private android.view.View llSideCards;
+    private String mode = "duel";
     private String side = "pro";
     private String level = "standard";
     private CoachDao dao;
@@ -57,6 +62,14 @@ public class NewDebateActivity extends AppCompatActivity {
         cardCon.setOnClickListener(v -> selectSide("con"));
         selectSide("pro");
 
+        cardModeDuel = findViewById(R.id.card_mode_duel);
+        cardModeSpar = findViewById(R.id.card_mode_spar);
+        llSide = findViewById(R.id.ll_side);
+        llSideCards = findViewById(R.id.ll_side_cards);
+        cardModeDuel.setOnClickListener(v -> selectMode("duel"));
+        cardModeSpar.setOnClickListener(v -> selectMode("spar"));
+        selectMode("duel");
+
         ChipGroup chipLevel = findViewById(R.id.chip_level);
         String[] levelNames = {"入门", "标准", "硬核"};
         String[] levelKeys = {"easy", "standard", "hard"};
@@ -84,6 +97,20 @@ public class NewDebateActivity extends AppCompatActivity {
         }
 
         findViewById(R.id.btn_enter_debate).setOnClickListener(v -> start());
+    }
+
+    /** 对练模式：人机对战需要选立场；AI 互搏由 AI 轮流扮演正反方，隐藏立场选择。 */
+    private void selectMode(String m) {
+        mode = m;
+        boolean duel = "duel".equals(m);
+        style(cardModeDuel, duel, R.color.primary);
+        style(cardModeSpar, !duel, R.color.primary);
+        if (llSide != null) {
+            llSide.setVisibility(duel ? android.view.View.VISIBLE : android.view.View.GONE);
+        }
+        if (llSideCards != null) {
+            llSideCards.setVisibility(duel ? android.view.View.VISIBLE : android.view.View.GONE);
+        }
     }
 
     private void selectSide(String s) {
@@ -119,7 +146,7 @@ public class NewDebateActivity extends AppCompatActivity {
         DebateSession s = new DebateSession();
         s.topic = topic;
         s.category = getIntent().getStringExtra(EXTRA_CATEGORY) == null ? "" : getIntent().getStringExtra(EXTRA_CATEGORY);
-        s.mode = "duel";
+        s.mode = mode;
         s.userSide = side;
         s.level = level;
         long id = dao.createSession(s);
