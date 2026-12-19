@@ -22,4 +22,12 @@
     <color name="con_bg">#FCEBE8</color>
     <color name="chip_bg">#ECE9F8</color>
     <color name="scrim_light">#1A1E1D2B</color>
+    <color name="grad_start">#564AB5</color>
+    <color name="grad_end">#2F2670</color>
+    <color name="grad_header_start">#5B4FBE</color>
+    <color name="grad_header_mid">#40358A</color>
+    <color name="grad_header_end">#2A2160</color>
+    <color name="accent_soft">#F8D9A6</color>
+    <color name="card_stroke">#EAE8F3</color>
+    <color name="text_on_primary_soft">#D9D5F2</color>
 </resources>
