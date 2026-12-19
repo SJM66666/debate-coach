@@ -50,6 +50,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        if (!OnboardingActivity.isDone(this)) {
+            startActivity(new Intent(this, OnboardingActivity.class));
+            finish();
+            return;
+        }
         dao = new CoachDao(this);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -102,7 +107,47 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_quick_handbook).setOnClickListener(v -> startActivity(new Intent(this, HandbookActivity.class)));
         findViewById(R.id.tv_view_all_history).setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)));
 
+        EditText etHero = findViewById(R.id.et_hero_topic);
+        findViewById(R.id.btn_hero_start).setOnClickListener(v -> {
+            String text = etHero.getText() == null ? "" : etHero.getText().toString().trim();
+            if (text.isEmpty()) {
+                Toast.makeText(this, R.string.new_debate_need_topic, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (text.length() < 4) {
+                Toast.makeText(this, R.string.new_debate_short_topic, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Intent i = new Intent(this, NewDebateActivity.class);
+            i.putExtra(NewDebateActivity.EXTRA_TOPIC, text);
+            i.putExtra(NewDebateActivity.EXTRA_CATEGORY, "");
+            startActivity(i);
+        });
+        findViewById(R.id.tv_random_topic).setOnClickListener(v -> showRandomTopic());
+
         reload();
+    }
+
+    /** 随机抽题：从辩题库里摇一个辩题，可直接用它开始或再换一个。 */
+    private void showRandomTopic() {
+        final Topic t = dao.randomTopic();
+        if (t == null) {
+            Toast.makeText(this, R.string.random_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String msg = t.title + (t.hint == null || t.hint.isEmpty() ? "" : "\n\n" + t.hint);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.random_dialog_title)
+                .setMessage(msg)
+                .setPositiveButton(R.string.random_go, (d, w) -> {
+                    Intent i = new Intent(this, NewDebateActivity.class);
+                    i.putExtra(NewDebateActivity.EXTRA_TOPIC, t.title);
+                    i.putExtra(NewDebateActivity.EXTRA_CATEGORY, t.category);
+                    startActivity(i);
+                })
+                .setNeutralButton(R.string.random_again, (d, w) -> showRandomTopic())
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     @Override
@@ -151,6 +196,14 @@ public class MainActivity extends AppCompatActivity {
 
     private boolean onMenu(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_global_search) {
+            startActivity(new Intent(this, SearchActivity.class));
+            return true;
+        }
+        if (id == R.id.action_onboarding) {
+            startActivity(new Intent(this, OnboardingActivity.class));
+            return true;
+        }
         if (id == R.id.action_history) {
             startActivity(new Intent(this, HistoryActivity.class));
             return true;

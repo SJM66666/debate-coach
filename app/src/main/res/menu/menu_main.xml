@@ -3,6 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/action_global_search"
+        android:title="@string/action_global_search"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_onboarding"
+        android:title="@string/menu_onboarding"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_history"
         android:title="@string/quick_history"
         app:showAsAction="never" />
