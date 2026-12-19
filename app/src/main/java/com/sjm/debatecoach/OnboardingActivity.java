@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.sjm.debatecoach.data.DemoData;
+import com.sjm.debatecoach.util.Motion;
 
 /**
  * 首次使用引导：三步说明 + 「加载示例数据体验」/「开始使用」/「跳过」。
@@ -32,6 +33,10 @@ public class OnboardingActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_onboarding);
+
+        Motion.popIn(findViewById(R.id.iv_logo), 40);
+        Motion.fadeUp(findViewById(R.id.btn_onboarding_demo), 180, 14f);
+        Motion.fadeUp(findViewById(R.id.btn_onboarding_start), 240, 14f);
 
         findViewById(R.id.tv_onboarding_skip).setOnClickListener(v -> finishWithMain());
         findViewById(R.id.btn_onboarding_start).setOnClickListener(v -> finishWithMain());

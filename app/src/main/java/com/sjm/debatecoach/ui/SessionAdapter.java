@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.sjm.debatecoach.R;
 import com.sjm.debatecoach.model.DebateSession;
+import com.sjm.debatecoach.util.Motion;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ public class SessionAdapter extends RecyclerView.Adapter<SessionAdapter.VH> {
     private final List<DebateSession> data = new ArrayList<>();
     private final Listener listener;
     private final SimpleDateFormat fmt = new SimpleDateFormat("M月d日 HH:mm", Locale.CHINA);
+    private int pendingAnimate = 0;
 
     public SessionAdapter(Listener listener) {
         this.listener = listener;
@@ -42,6 +44,7 @@ public class SessionAdapter extends RecyclerView.Adapter<SessionAdapter.VH> {
         if (list != null) {
             data.addAll(list);
         }
+        pendingAnimate = data.size();
         notifyDataSetChanged();
     }
 
@@ -49,12 +52,20 @@ public class SessionAdapter extends RecyclerView.Adapter<SessionAdapter.VH> {
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_session, parent, false);
-        return new VH(v);
+        VH vh = new VH(v);
+        if (v instanceof ViewGroup && ((ViewGroup) v).getChildCount() > 0) {
+            Motion.press(((ViewGroup) v).getChildAt(0));
+        }
+        return vh;
     }
 
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         final DebateSession s = data.get(position);
+        if (pendingAnimate > 0) {
+            pendingAnimate--;
+            Motion.fadeUp(h.itemView, Math.min(position, 8) * 50L, 16f);
+        }
         Context ctx = h.itemView.getContext();
 
         h.topic.setText(s.topic);

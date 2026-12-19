@@ -25,6 +25,7 @@ import com.sjm.debatecoach.data.CoachDao;
 import com.sjm.debatecoach.model.DebateSession;
 import com.sjm.debatecoach.model.Flaw;
 import com.sjm.debatecoach.model.Report;
+import com.sjm.debatecoach.util.Motion;
 
 import java.util.List;
 
@@ -40,6 +41,7 @@ public class ReportActivity extends AppCompatActivity {
     private LinearLayout container;
     private long sessionId;
     private DebateSession session;
+    private int cardIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -124,9 +126,10 @@ public class ReportActivity extends AppCompatActivity {
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView score = label(String.valueOf(r.total), 44, scoreColor(r.total), true);
+        TextView score = label("0", 44, scoreColor(r.total), true);
         score.setIncludeFontPadding(false);
         left.addView(score);
+        Motion.countUp(score, 0, r.total, 900, 180);
         TextView tag = label(getString(R.string.report_total), 12, R.color.text_secondary, false);
         tag.setPadding(0, dp(4), 0, 0);
         left.addView(tag);
@@ -151,14 +154,14 @@ public class ReportActivity extends AppCompatActivity {
         box.setPadding(dp(16), dp(14), dp(16), dp(6));
         card.addView(box);
 
-        addDim(box, getString(R.string.report_dim_logic), r.logic);
-        addDim(box, getString(R.string.report_dim_rebuttal), r.rebuttal);
-        addDim(box, getString(R.string.report_dim_evidence), r.evidence);
-        addDim(box, getString(R.string.report_dim_expression), r.expression);
+        addDim(box, getString(R.string.report_dim_logic), r.logic, 0);
+        addDim(box, getString(R.string.report_dim_rebuttal), r.rebuttal, 1);
+        addDim(box, getString(R.string.report_dim_evidence), r.evidence, 2);
+        addDim(box, getString(R.string.report_dim_expression), r.expression, 3);
         addCard(card);
     }
 
-    private void addDim(LinearLayout parent, String name, int score) {
+    private void addDim(LinearLayout parent, String name, int score, int index) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -170,15 +173,18 @@ public class ReportActivity extends AppCompatActivity {
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setIndeterminate(false);
         bar.setMax(100);
-        bar.setProgress(score);
-        bar.setProgressTintList(ColorStateList.valueOf(getColor(scoreColor(score))));
+        bar.setProgress(0);
+        bar.setProgressTintList(ColorStateList.valueOf(getColor(scoreColor(Math.max(0, Math.min(100, score))))));
         bar.setProgressBackgroundTintList(ColorStateList.valueOf(getColor(R.color.divider)));
         LinearLayout.LayoutParams lpBar = new LinearLayout.LayoutParams(0, dp(8), 1f);
         lpBar.setMarginStart(dp(6));
         lpBar.setMarginEnd(dp(10));
         row.addView(bar, lpBar);
+        long delay = 260 + index * 110L;
+        Motion.animateProgress(bar, Math.max(0, Math.min(100, score)), 780, delay);
 
-        TextView tvScore = label(String.valueOf(score), 13, scoreColor(score), true);
+        final TextView tvScore = label("0", 13, scoreColor(score), true);
+        Motion.countUp(tvScore, 0, score, 780, delay);
         tvScore.setGravity(Gravity.END);
         row.addView(tvScore, new LinearLayout.LayoutParams(dp(34), ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -302,6 +308,7 @@ public class ReportActivity extends AppCompatActivity {
         });
         container.addView(again, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
+        Motion.fadeUp(again, 520, 14f);
 
         MaterialButton home = new MaterialButton(this);
         home.setText(R.string.report_home);
@@ -316,6 +323,7 @@ public class ReportActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
         lpHome.topMargin = dp(10);
         container.addView(home, lpHome);
+        Motion.fadeUp(home, 580, 14f);
     }
 
     private void goHome() {
@@ -377,6 +385,7 @@ public class ReportActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(12);
         container.addView(card, lp);
+        Motion.fadeUp(card, 60 + (cardIndex++) * 80L, 20f);
     }
 
     private void addGap(int dpVal) {

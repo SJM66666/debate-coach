@@ -18,6 +18,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.sjm.debatecoach.data.CoachDao;
 import com.sjm.debatecoach.model.DebateSession;
 import com.sjm.debatecoach.model.Report;
+import com.sjm.debatecoach.util.Motion;
 
 import java.util.List;
 import java.util.Locale;
@@ -29,6 +30,7 @@ public class StatsActivity extends AppCompatActivity {
 
     private CoachDao dao;
     private LinearLayout container;
+    private int cardIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,19 +93,21 @@ public class StatsActivity extends AppCompatActivity {
         row.setPadding(dp(8), dp(16), dp(8), dp(16));
         card.addView(row);
 
-        addStat(row, String.valueOf(total), getString(R.string.stats_total), R.color.primary);
-        addStat(row, String.valueOf(done), getString(R.string.stats_done), R.color.success);
-        addStat(row, avg == null ? getString(R.string.stats_score_none) : String.valueOf(avg),
-                getString(R.string.stats_avg), R.color.accent_dark);
+        addStat(row, total, getString(R.string.stats_total), R.color.primary, 0);
+        addStat(row, done, getString(R.string.stats_done), R.color.success, 1);
+        addStat(row, avg == null ? -1 : avg, getString(R.string.stats_avg), R.color.accent_dark, 2);
         addCard(card);
     }
 
-    private void addStat(LinearLayout parent, String value, String name, int colorRes) {
+    private void addStat(LinearLayout parent, int value, String name, int colorRes, int index) {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView tvValue = label(value, 26, colorRes, true);
+        TextView tvValue = label(value < 0 ? getString(R.string.stats_score_none) : "0", 26, colorRes, true);
         tvValue.setIncludeFontPadding(false);
+        if (value >= 0) {
+            Motion.countUp(tvValue, 0, value, 950, 140 + index * 110L);
+        }
         col.addView(tvValue);
         TextView tvName = label(name, 12, R.color.text_secondary, false);
         tvName.setPadding(0, dp(6), 0, 0);
@@ -153,13 +157,14 @@ public class StatsActivity extends AppCompatActivity {
                 ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
                 bar.setIndeterminate(false);
                 bar.setMax(max);
-                bar.setProgress(count);
+                bar.setProgress(0);
                 bar.setProgressTintList(ColorStateList.valueOf(getColor(R.color.accent)));
                 bar.setProgressBackgroundTintList(ColorStateList.valueOf(getColor(R.color.divider)));
                 LinearLayout.LayoutParams lpBar = new LinearLayout.LayoutParams(0, dp(8), 1f);
                 lpBar.setMarginStart(dp(6));
                 lpBar.setMarginEnd(dp(10));
                 row.addView(bar, lpBar);
+                Motion.animateProgress(bar, count, 720, 160 + i * 90L);
 
                 TextView tvCount = label(getString(R.string.stats_flaw_times, count), 12.5f, R.color.text_secondary, false);
                 tvCount.setGravity(Gravity.END);
@@ -184,14 +189,14 @@ public class StatsActivity extends AppCompatActivity {
         title.setPadding(0, 0, 0, dp(4));
         box.addView(title);
 
-        addDim(box, getString(R.string.report_dim_logic), (int) Math.round(logic));
-        addDim(box, getString(R.string.report_dim_rebuttal), (int) Math.round(rebuttal));
-        addDim(box, getString(R.string.report_dim_evidence), (int) Math.round(evidence));
-        addDim(box, getString(R.string.report_dim_expression), (int) Math.round(expression));
+        addDim(box, getString(R.string.report_dim_logic), (int) Math.round(logic), 0);
+        addDim(box, getString(R.string.report_dim_rebuttal), (int) Math.round(rebuttal), 1);
+        addDim(box, getString(R.string.report_dim_evidence), (int) Math.round(evidence), 2);
+        addDim(box, getString(R.string.report_dim_expression), (int) Math.round(expression), 3);
         addCard(card);
     }
 
-    private void addDim(LinearLayout parent, String name, int score) {
+    private void addDim(LinearLayout parent, String name, int score, int index) {
         int clamped = Math.max(0, Math.min(100, score));
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -204,15 +209,18 @@ public class StatsActivity extends AppCompatActivity {
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setIndeterminate(false);
         bar.setMax(100);
-        bar.setProgress(clamped);
+        bar.setProgress(0);
         bar.setProgressTintList(ColorStateList.valueOf(getColor(scoreColor(clamped))));
         bar.setProgressBackgroundTintList(ColorStateList.valueOf(getColor(R.color.divider)));
         LinearLayout.LayoutParams lpBar = new LinearLayout.LayoutParams(0, dp(8), 1f);
         lpBar.setMarginStart(dp(6));
         lpBar.setMarginEnd(dp(10));
         row.addView(bar, lpBar);
+        long delay = 240 + index * 100L;
+        Motion.animateProgress(bar, clamped, 760, delay);
 
-        TextView tvScore = label(String.format(Locale.CHINA, "%d", clamped), 13, scoreColor(clamped), true);
+        TextView tvScore = label("0", 13, scoreColor(clamped), true);
+        Motion.countUp(tvScore, 0, clamped, 760, delay);
         tvScore.setGravity(Gravity.END);
         row.addView(tvScore, new LinearLayout.LayoutParams(dp(34), ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -261,5 +269,6 @@ public class StatsActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(12);
         container.addView(card, lp);
+        Motion.fadeUp(card, 50 + (cardIndex++) * 90L, 20f);
     }
 }

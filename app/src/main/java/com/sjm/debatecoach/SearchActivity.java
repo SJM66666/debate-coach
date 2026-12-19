@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.TypedValue;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -19,6 +20,7 @@ import com.sjm.debatecoach.data.CoachDao;
 import com.sjm.debatecoach.model.DebateSession;
 import com.sjm.debatecoach.model.Phallacy;
 import com.sjm.debatecoach.model.Topic;
+import com.sjm.debatecoach.util.Motion;
 
 import java.util.List;
 
@@ -33,6 +35,7 @@ public class SearchActivity extends AppCompatActivity {
     private CoachDao dao;
     private LinearLayout container;
     private EditText etSearch;
+    private int cardIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,8 +70,11 @@ public class SearchActivity extends AppCompatActivity {
 
     private void render(String kw) {
         container.removeAllViews();
+        cardIndex = 0;
         if (kw.isEmpty()) {
-            container.addView(hint(getString(R.string.search_tip)));
+            View h = hint(getString(R.string.search_tip));
+            container.addView(h);
+            Motion.fadeUp(h, 40, 14f);
             return;
         }
         List<Topic> topics = dao.searchTopics(kw);
@@ -77,7 +83,9 @@ public class SearchActivity extends AppCompatActivity {
 
         int total = Math.min(topics.size(), LIMIT) + Math.min(sessions.size(), LIMIT) + Math.min(phallacies.size(), LIMIT);
         if (total == 0) {
-            container.addView(hint(getString(R.string.search_empty)));
+            View h = hint(getString(R.string.search_empty));
+            container.addView(h);
+            Motion.fadeUp(h, 40, 14f);
             return;
         }
 
@@ -180,6 +188,7 @@ public class SearchActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(12);
         container.addView(card, lp);
+        Motion.fadeUp(card, 30 + (cardIndex++) * 70L, 18f);
     }
 
     private int dp(int v) {
