@@ -140,7 +140,14 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.VH> {
             box.addView(t3);
         }
         if (flawClickListener != null) {
+            TextView t4 = new TextView(ctx);
+            t4.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            t4.setTextColor(ContextCompat.getColor(ctx, R.color.primary));
+            t4.setText(ctx.getString(R.string.flaw_tap_hint, f.type));
+            t4.setPadding(0, dp(ctx, 3), 0, 0);
+            box.addView(t4);
             box.setClickable(true);
+            box.setBackgroundResource(android.R.drawable.list_selector_background);
             box.setOnClickListener(v -> flawClickListener.onFlawClick(f));
         }
         return box;

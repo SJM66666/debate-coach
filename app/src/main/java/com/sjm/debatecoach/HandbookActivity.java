@@ -74,6 +74,16 @@ public class HandbookActivity extends AppCompatActivity {
         emptyView.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
+    /** 按谬误名称打开手册词条：辩论场 / 回放 / 复盘报告里的漏洞点评共用。 */
+    public static void openByName(Context context, CoachDao dao, String name) {
+        Phallacy p = dao.phallacyByName(name);
+        if (p != null) {
+            showPhallacyDetail(context, p);
+        } else {
+            android.widget.Toast.makeText(context, context.getString(R.string.phallacy_not_found, name == null ? "" : name), android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
     /** 统一的谬误详情弹窗：对局复盘里的漏洞点评也复用它。 */
     public static AlertDialog showPhallacyDetail(Context context, Phallacy p) {
         String msg = "【" + context.getString(R.string.handbook_label_def) + "】\n" + p.definition

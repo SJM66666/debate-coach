@@ -232,13 +232,23 @@ public class ReportActivity extends AppCompatActivity {
             empty.setPadding(0, dp(8), 0, 0);
             box.addView(empty);
         } else {
+            TextView hint = label(getString(R.string.report_tap_flaw_hint), 11.5f, R.color.text_secondary, false);
+            hint.setPadding(0, dp(4), 0, 0);
+            box.addView(hint);
             for (int i = 0; i < flaws.size(); i++) {
-                Flaw f = flaws.get(i);
+                final Flaw f = flaws.get(i);
                 LinearLayout item = new LinearLayout(this);
                 item.setOrientation(LinearLayout.VERTICAL);
+                item.setClickable(true);
+                TypedValue tvAttr = new TypedValue();
+                if (getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tvAttr, true)) {
+                    item.setBackgroundResource(tvAttr.resourceId);
+                }
+                item.setPadding(dp(4), dp(4), dp(4), dp(4));
+                item.setOnClickListener(v -> HandbookActivity.openByName(this, dao, f.type));
                 LinearLayout.LayoutParams lpItem = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lpItem.topMargin = dp(i == 0 ? 10 : 14);
+                lpItem.topMargin = dp(i == 0 ? 6 : 8);
                 box.addView(item, lpItem);
 
                 SpannableStringBuilder sb = new SpannableStringBuilder();

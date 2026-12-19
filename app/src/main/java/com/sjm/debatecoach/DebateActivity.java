@@ -101,6 +101,7 @@ public class DebateActivity extends AppCompatActivity {
         lm.setStackFromEnd(true);
         rv.setLayoutManager(lm);
         adapter = new MessageAdapter(this);
+        adapter.setFlawClickListener(f -> HandbookActivity.openByName(this, dao, f.type));
         rv.setAdapter(adapter);
 
         btnSend.setOnClickListener(v -> send());

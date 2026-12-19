@@ -84,6 +84,7 @@ public class SessionDetailActivity extends AppCompatActivity {
         RecyclerView rv = findViewById(R.id.rv_detail_messages);
         rv.setLayoutManager(new LinearLayoutManager(this));
         MessageAdapter adapter = new MessageAdapter(this);
+        adapter.setFlawClickListener(f -> HandbookActivity.openByName(this, dao, f.type));
         rv.setAdapter(adapter);
         adapter.setData(messages);
 
