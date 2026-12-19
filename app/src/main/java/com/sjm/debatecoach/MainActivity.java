@@ -4,11 +4,14 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +24,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.sjm.debatecoach.data.CoachDao;
+import com.sjm.debatecoach.model.DebateSession;
 import com.sjm.debatecoach.model.Topic;
 import com.sjm.debatecoach.ui.TopicAdapter;
 
@@ -38,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
     private EditText etSearch;
     private View emptyView;
     private TextView emptyText;
+    private LinearLayout llRecentItems;
+    private TextView tvRecentEmpty;
     private String category = "全部";
 
     @Override
@@ -88,6 +94,14 @@ public class MainActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.fab_add_topic).setOnClickListener(v -> showAddTopicDialog());
+
+        llRecentItems = findViewById(R.id.ll_recent_items);
+        tvRecentEmpty = findViewById(R.id.tv_recent_empty);
+        findViewById(R.id.btn_quick_history).setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.btn_quick_stats).setOnClickListener(v -> startActivity(new Intent(this, StatsActivity.class)));
+        findViewById(R.id.btn_quick_handbook).setOnClickListener(v -> startActivity(new Intent(this, HandbookActivity.class)));
+        findViewById(R.id.tv_view_all_history).setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)));
+
         reload();
     }
 
@@ -95,10 +109,56 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         reload();
+        renderRecent();
+    }
+
+    /** 首页「最近对局」：最多显示 2 场，点进行中的继续辩论，点已复盘的看回放。 */
+    private void renderRecent() {
+        List<DebateSession> recent = dao.recentSessions(2);
+        llRecentItems.removeAllViews();
+        tvRecentEmpty.setVisibility(recent.isEmpty() ? View.VISIBLE : View.GONE);
+        float density = getResources().getDisplayMetrics().density;
+        for (final DebateSession s : recent) {
+            TextView tv = new TextView(this);
+            String status = s.isDone()
+                    ? getString(R.string.history_done, s.totalScore < 0 ? 0 : s.totalScore)
+                    : getString(R.string.history_ongoing);
+            tv.setText(s.topic + "  ·  " + status);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            tv.setTextColor(getColor(R.color.text_primary));
+            tv.setSingleLine(true);
+            tv.setEllipsize(TextUtils.TruncateAt.END);
+            tv.setPadding(0, Math.round(6 * density), 0, Math.round(6 * density));
+            TypedValue tvAttr = new TypedValue();
+            if (getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tvAttr, true)) {
+                tv.setBackgroundResource(tvAttr.resourceId);
+            }
+            tv.setClickable(true);
+            tv.setOnClickListener(v -> {
+                if (s.isDone()) {
+                    Intent i = new Intent(this, SessionDetailActivity.class);
+                    i.putExtra(SessionDetailActivity.EXTRA_SESSION_ID, s.id);
+                    startActivity(i);
+                } else {
+                    Intent i = new Intent(this, DebateActivity.class);
+                    i.putExtra(DebateActivity.EXTRA_SESSION_ID, s.id);
+                    startActivity(i);
+                }
+            });
+            llRecentItems.addView(tv);
+        }
     }
 
     private boolean onMenu(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_history) {
+            startActivity(new Intent(this, HistoryActivity.class));
+            return true;
+        }
+        if (id == R.id.action_stats) {
+            startActivity(new Intent(this, StatsActivity.class));
+            return true;
+        }
         if (id == R.id.action_handbook) {
             startActivity(new Intent(this, HandbookActivity.class));
             return true;
