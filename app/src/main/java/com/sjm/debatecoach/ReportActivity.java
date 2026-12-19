@@ -52,7 +52,17 @@ public class ReportActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setTitle(R.string.title_report);
         toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
-        toolbar.setNavigationOnClickListener(v -> goHome());
+        toolbar.setNavigationOnClickListener(v -> finish());
+        toolbar.inflateMenu(R.menu.menu_report);
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_transcript && session != null) {
+                Intent i = new Intent(this, SessionDetailActivity.class);
+                i.putExtra(SessionDetailActivity.EXTRA_SESSION_ID, sessionId);
+                startActivity(i);
+                return true;
+            }
+            return false;
+        });
 
         container = findViewById(R.id.report_container);
         if (session == null) {
