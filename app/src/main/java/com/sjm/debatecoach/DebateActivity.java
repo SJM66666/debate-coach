@@ -25,6 +25,7 @@ import com.sjm.debatecoach.model.TurnResult;
 import com.sjm.debatecoach.ui.MessageAdapter;
 import com.sjm.debatecoach.util.AiUi;
 import com.sjm.debatecoach.util.CoachAi;
+import com.sjm.debatecoach.util.Motion;
 import com.sjm.debatecoach.util.RemoteAi;
 
 import java.util.ArrayList;
@@ -62,6 +63,8 @@ public class DebateActivity extends AppCompatActivity {
 
     private boolean busy = false;
     private int turn = 0;
+    private android.animation.Animator dotsAnim;
+    private View[] dots;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,6 +106,9 @@ public class DebateActivity extends AppCompatActivity {
         adapter = new MessageAdapter(this);
         adapter.setFlawClickListener(f -> HandbookActivity.openByName(this, dao, f.type));
         rv.setAdapter(adapter);
+
+        dots = new View[]{findViewById(R.id.dot1), findViewById(R.id.dot2), findViewById(R.id.dot3)};
+        dotsAnim = Motion.typingDots(dots);
 
         btnSend.setOnClickListener(v -> send());
         findViewById(R.id.btn_retry).setOnClickListener(v -> send());
@@ -164,6 +170,20 @@ public class DebateActivity extends AppCompatActivity {
         }
         tvFirstHint.setVisibility(messages.isEmpty() ? View.VISIBLE : View.GONE);
         llLoading.setVisibility(busy ? View.VISIBLE : View.GONE);
+        if (dotsAnim != null) {
+            if (busy) {
+                if (!dotsAnim.isStarted()) {
+                    dotsAnim.start();
+                }
+            } else {
+                dotsAnim.cancel();
+                if (dots != null) {
+                    for (View d : dots) {
+                        d.setTranslationY(0f);
+                    }
+                }
+            }
+        }
         tvLoading.setText(session.isSpar() ? R.string.debate_spar_busy : R.string.debate_thinking);
     }
 
@@ -213,7 +233,7 @@ public class DebateActivity extends AppCompatActivity {
         userMsg.content = text;
         userMsg.id = dao.addMessage(userMsg);
         messages.add(userMsg);
-        adapter.notifyItemInserted(messages.size() - 1);
+        adapter.append(userMsg);
         scrollToBottom();
 
         etMsg.setText("");
@@ -243,7 +263,7 @@ public class DebateActivity extends AppCompatActivity {
         dao.addFlaws(sessionId, thisTurn, result.flaws);
         ai.flaws.addAll(result.flaws);
         messages.add(ai);
-        adapter.notifyDataSetChanged();
+        adapter.append(ai);
         busy = false;
         refreshUi();
         scrollToBottom();
@@ -256,7 +276,7 @@ public class DebateActivity extends AppCompatActivity {
             messages.remove(messages.size() - 1);
         }
         turn = Math.max(0, turn - 1);
-        adapter.notifyDataSetChanged();
+        adapter.removeById(userMsg.id);
         busy = false;
         refreshUi();
         etMsg.setText(userText);
@@ -264,6 +284,7 @@ public class DebateActivity extends AppCompatActivity {
         String reason = e.getMessage() == null ? "未知原因" : e.getMessage();
         tvError.setText(getString(R.string.err_send_failed, reason) + "\n" + getString(R.string.debate_input_kept));
         llError.setVisibility(View.VISIBLE);
+        Motion.fadeUp(llError, 0, 8f);
     }
 
     // ---------------- AI 互搏：AI 轮流发言 ----------------
@@ -310,7 +331,7 @@ public class DebateActivity extends AppCompatActivity {
         dao.addFlaws(sessionId, thisTurn, result.flaws);
         ai.flaws.addAll(result.flaws);
         messages.add(ai);
-        adapter.notifyDataSetChanged();
+        adapter.append(ai);
         busy = false;
         refreshUi();
         scrollToBottom();
@@ -323,6 +344,7 @@ public class DebateActivity extends AppCompatActivity {
         String reason = e.getMessage() == null ? "未知原因" : e.getMessage();
         tvError.setText(getString(R.string.err_send_failed, reason) + "\n" + getString(R.string.debate_input_kept));
         llError.setVisibility(View.VISIBLE);
+        Motion.fadeUp(llError, 0, 8f);
     }
 
     // ---------------- 结束并复盘 ----------------

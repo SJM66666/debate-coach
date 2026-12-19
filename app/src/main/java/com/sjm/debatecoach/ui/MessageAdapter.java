@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.sjm.debatecoach.R;
 import com.sjm.debatecoach.model.Flaw;
 import com.sjm.debatecoach.model.Message;
+import com.sjm.debatecoach.util.Motion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.VH> {
     private final int maxWidthPx;
     private final float density;
     private OnFlawClickListener flawClickListener;
+    /** 已经播放过入场动画的最大位置：历史消息直接显示，新来的气泡才淡入上浮。 */
+    private int animatedUpTo = 0;
 
     public MessageAdapter(Context context) {
         maxWidthPx = (int) (context.getResources().getDisplayMetrics().widthPixels * 0.76f);
@@ -53,7 +56,26 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.VH> {
         if (list != null) {
             data.addAll(list);
         }
+        animatedUpTo = data.size();
         notifyDataSetChanged();
+    }
+
+    /** 追加一条新消息（用户发言 / AI 回应），只刷新这一条并播放入场动画。 */
+    public void append(Message m) {
+        data.add(m);
+        notifyItemInserted(data.size() - 1);
+    }
+
+    /** 撤回指定消息（AI 调用失败时把刚发出的那条收回去）。 */
+    public void removeById(long id) {
+        for (int i = data.size() - 1; i >= 0; i--) {
+            if (data.get(i).id == id) {
+                data.remove(i);
+                animatedUpTo = Math.max(0, animatedUpTo - 1);
+                notifyItemRemoved(i);
+                return;
+            }
+        }
     }
 
     @NonNull
@@ -66,6 +88,10 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.VH> {
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Message m = data.get(position);
+        if (position >= animatedUpTo) {
+            animatedUpTo = position + 1;
+            Motion.fadeUp(h.itemView, 0, 16f);
+        }
         Context ctx = h.itemView.getContext();
         boolean ai = m.isAi();
         boolean pro = "pro".equals(m.side);
