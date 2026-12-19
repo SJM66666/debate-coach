@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * 「辩论教练」的提示词与结果解析：把一场辩论的上下文组织成一段清晰的任务说明，
+ * 「Mumu辩论教练」的提示词与结果解析：把一场辩论的上下文组织成一段清晰的任务说明，
  * 要求模型只输出约定格式的 JSON，再由这里拆成 TurnResult / Report。
  */
 public final class CoachAi {
@@ -60,7 +60,7 @@ public final class CoachAi {
     public static TurnResult duelTurn(RemoteAi.Config cfg, String topic, String userSide, String level,
                                       List<Message> history, String userText) throws Exception {
         String aiSide = "pro".equals(userSide) ? "con" : "pro";
-        String system = "你是「辩论教练」，一位带过校辩论队、做过华语辩论赛评委的教练。你正在和用户进行一对一辩论实战训练。\n"
+        String system = "你是「Mumu辩论教练」，一位带过校辩论队、做过华语辩论赛评委的教练。你正在和用户进行一对一辩论实战训练。\n"
                 + "本场信息：\n"
                 + "- 辩题：" + topic + "\n"
                 + "- 用户立场：" + sideStance(userSide, topic) + "\n"
@@ -92,7 +92,7 @@ public final class CoachAi {
                                       List<Message> history, String side) throws Exception {
         String other = "pro".equals(side) ? "con" : "pro";
         boolean opening = history == null || history.isEmpty();
-        String system = "你是「辩论教练」，也是一位一流辩手。现在进行一场 AI 互搏表演赛：由你一个人轮流扮演正方和反方，用户是观战学习者。\n"
+        String system = "你是「Mumu辩论教练」，也是一位一流辩手。现在进行一场 AI 互搏表演赛：由你一个人轮流扮演正方和反方，用户是观战学习者。\n"
                 + "辩题：" + topic + "\n"
                 + "- 本轮你扮演：" + sideStance(side, topic) + "\n"
                 + "- 对手立场：" + sideStance(other, topic) + "\n"
@@ -123,7 +123,7 @@ public final class CoachAi {
         boolean spar = "spar".equals(mode);
         String system;
         if (spar) {
-            system = "你是「辩论教练」兼辩论赛评委。这是一场 AI 互搏演练（AI 轮换扮演正方和反方），用户是观战学习者。请根据整场辩论记录写一份复盘。\n"
+            system = "你是「Mumu辩论教练」兼辩论赛评委。这是一场 AI 互搏演练（AI 轮换扮演正方和反方），用户是观战学习者。请根据整场辩论记录写一份复盘。\n"
                     + "评分维度（各 0—100 的整数）：logic 逻辑严谨、rebuttal 反驳质量、evidence 论据支撑、expression 表达清晰，针对双方整体表现。\n"
                     + "total：logic 30% + rebuttal 30% + evidence 20% + expression 20%，四舍五入取整。\n"
                     + "strengths：2 到 3 条双方做得好的地方，引用具体发言。\n"
@@ -132,7 +132,7 @@ public final class CoachAi {
                     + "只输出一个 JSON 对象，不要 Markdown 代码块或解释文字。格式：{\"total\":0,\"logic\":0,\"rebuttal\":0,\"evidence\":0,\"expression\":0,\"strengths\":[\"...\"],\"improvements\":[\"...\"],\"verdict\":\"...\"}";
         } else {
             String aiSide = "pro".equals(userSide) ? "con" : "pro";
-            system = "你是「辩论教练」兼辩论赛评委。请根据整场辩论记录，给用户写一份复盘报告。\n"
+            system = "你是「Mumu辩论教练」兼辩论赛评委。请根据整场辩论记录，给用户写一份复盘报告。\n"
                     + "本场信息：辩题「" + topic + "」；用户立场：" + sideStance(userSide, topic) + "；你的立场：" + sideStance(aiSide, topic) + "；" + levelDesc(level) + "\n"
                     + "评分维度（各 0—100 的整数）：\n"
                     + "- logic 逻辑严谨：论点是否清晰、推理是否连贯、有没有漏洞\n"

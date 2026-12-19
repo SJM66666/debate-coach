@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">辩论教练</string>
+    <string name="app_name">Mumu辩论教练</string>
 
     <!-- 通用 -->
     <string name="action_search">搜索</string>
@@ -195,7 +195,7 @@
 
     <!-- AI 设置 -->
     <string name="title_ai_settings">AI 设置</string>
-    <string name="ai_settings_desc">辩论教练的反驳、漏洞点评、复盘评分必须联网调用在线大模型。接口需为 OpenAI 兼容格式，配置只存在本机。点下面的常用服务可以一键填入地址和模型，再填上自己的 API Key；填完点「测试连接」确认能用再保存。</string>
+    <string name="ai_settings_desc">Mumu辩论教练的反驳、漏洞点评、复盘评分必须联网调用在线大模型。接口需为 OpenAI 兼容格式，配置只存在本机。点下面的常用服务可以一键填入地址和模型，再填上自己的 API Key；填完点「测试连接」确认能用再保存。</string>
     <string name="ai_state_ready">当前：已配置 %1$s，联网后 AI 功能可用</string>
     <string name="ai_state_local">当前：尚未配置 AI 教练</string>
     <string name="ai_preset_label">常用服务（点一下自动填入地址和模型）</string>
@@ -228,8 +228,8 @@
     <string name="ai_ok_btn">知道了</string>
 
     <!-- 关于 -->
-    <string name="about_title">关于辩论教练</string>
-    <string name="about_message">辩论教练 0.4.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
+    <string name="about_title">关于 Mumu辩论教练</string>
+    <string name="about_message">Mumu辩论教练 0.5.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
     <string name="home_search_hint">在辩题库里搜索，例如：兼职</string>
     <string name="topic_mine_tag">我添加的 · 长按可删除</string>
     <string name="topic_copy">复制辩题</string>
@@ -248,7 +248,7 @@
     <!-- v0.4 补 -->
     <string name="flaw_tap_hint">查看「%1$s」的谬误解释 ›</string>
     <string name="phallacy_not_found">谬误手册里暂未收录「%1$s」</string>
-    <string name="onboarding_welcome">欢迎使用辩论教练</string>
+    <string name="onboarding_welcome">欢迎使用 Mumu辩论教练</string>
     <string name="onboarding_sub">三步学会用它把自己的论证练稳</string>
     <string name="demo_topic">大学生应该尽早开始兼职</string>
     <string name="action_global_search">全局搜索</string>
