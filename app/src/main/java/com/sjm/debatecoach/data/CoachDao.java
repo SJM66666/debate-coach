@@ -281,6 +281,10 @@ public class CoachDao {
         return list;
     }
 
+    public void deleteMessage(long messageId) {
+        helper.getWritableDatabase().delete("messages", "id = ?", new String[]{String.valueOf(messageId)});
+    }
+
     public int countMessages(long sessionId) {
         SQLiteDatabase db = helper.getReadableDatabase();
         try (Cursor c = db.rawQuery("SELECT COUNT(*) FROM messages WHERE session_id = ?", new String[]{String.valueOf(sessionId)})) {
