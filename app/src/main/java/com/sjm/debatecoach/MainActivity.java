@@ -27,6 +27,8 @@ import com.sjm.debatecoach.data.CoachDao;
 import com.sjm.debatecoach.model.DebateSession;
 import com.sjm.debatecoach.model.Topic;
 import com.sjm.debatecoach.ui.TopicAdapter;
+import com.sjm.debatecoach.util.Motion;
+import com.sjm.debatecoach.util.RemoteAi;
 
 import java.util.List;
 
@@ -44,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView emptyText;
     private LinearLayout llRecentItems;
     private TextView tvRecentEmpty;
+    private TextView tvAiStatus;
+    private boolean entered = false;
     private String category = "全部";
 
     @Override
@@ -125,7 +129,39 @@ public class MainActivity extends AppCompatActivity {
         });
         findViewById(R.id.tv_random_topic).setOnClickListener(v -> showRandomTopic());
 
+        tvAiStatus = findViewById(R.id.tv_ai_status);
+        tvAiStatus.setOnClickListener(v -> startActivity(new Intent(this, AiSettingsActivity.class)));
+        Motion.press(findViewById(R.id.btn_hero_start));
+        Motion.press(findViewById(R.id.btn_quick_history));
+        Motion.press(findViewById(R.id.btn_quick_stats));
+        Motion.press(findViewById(R.id.btn_quick_handbook));
+
         reload();
+    }
+
+    /** 首次进入首页时的错峰入场：头部整体上浮，快捷入口依次出现，最近对局与搜索栏随后。 */
+    private void playEntrance() {
+        View header = findViewById(R.id.header_root);
+        header.animate().cancel();
+        header.setAlpha(0f);
+        header.setTranslationY(-Motion.dp(header, 10f));
+        header.animate().alpha(1f).translationY(0f).setDuration(380)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
+        Motion.fadeUp(findViewById(R.id.btn_quick_history), 90, 14f);
+        Motion.fadeUp(findViewById(R.id.btn_quick_stats), 150, 14f);
+        Motion.fadeUp(findViewById(R.id.btn_quick_handbook), 210, 14f);
+        Motion.fadeUp(llRecentItems.getParent() instanceof View ? (View) llRecentItems.getParent() : llRecentItems, 270, 16f);
+        Motion.fadeUp(etSearch, 330, 16f);
+        Motion.fadeUp(findViewById(R.id.chip_cats), 380, 14f);
+    }
+
+    private void refreshAiStatus() {
+        RemoteAi.Config cfg = RemoteAi.load(this);
+        if (cfg.ready()) {
+            tvAiStatus.setText(getString(R.string.home_ai_on, cfg.model));
+        } else {
+            tvAiStatus.setText(R.string.home_ai_off);
+        }
     }
 
     /** 随机抽题：从辩题库里摇一个辩题，可直接用它开始或再换一个。 */
@@ -155,6 +191,11 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         reload();
         renderRecent();
+        refreshAiStatus();
+        if (!entered) {
+            entered = true;
+            playEntrance();
+        }
     }
 
     /** 首页「最近对局」：最多显示 2 场，点进行中的继续辩论，点已复盘的看回放。 */
@@ -163,7 +204,8 @@ public class MainActivity extends AppCompatActivity {
         llRecentItems.removeAllViews();
         tvRecentEmpty.setVisibility(recent.isEmpty() ? View.VISIBLE : View.GONE);
         float density = getResources().getDisplayMetrics().density;
-        for (final DebateSession s : recent) {
+        for (int idx = 0; idx < recent.size(); idx++) {
+            final DebateSession s = recent.get(idx);
             TextView tv = new TextView(this);
             String status = s.isDone()
                     ? getString(R.string.history_done, s.totalScore < 0 ? 0 : s.totalScore)
@@ -191,6 +233,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
             llRecentItems.addView(tv);
+            Motion.press(tv);
+            Motion.fadeUp(tv, 300 + idx * 60L, 8f);
         }
     }
 
