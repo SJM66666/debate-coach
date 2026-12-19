@@ -229,7 +229,7 @@
 
     <!-- 关于 -->
     <string name="about_title">关于辩论教练</string>
-    <string name="about_message">辩论教练 0.1.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
+    <string name="about_message">辩论教练 0.2.0\n\n给定一个辩题，AI 站在你的对立面交锋，或轮换正反方互搏，并在每一轮指出你论证里的漏洞，结束后给出复盘评分。\n\n所有对局与配置只保存在本机。</string>
     <string name="home_search_hint">在辩题库里搜索，例如：兼职</string>
     <string name="topic_mine_tag">我添加的 · 长按可删除</string>
     <string name="topic_copy">复制辩题</string>

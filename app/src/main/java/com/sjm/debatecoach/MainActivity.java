@@ -1,8 +1,5 @@
 package com.sjm.debatecoach;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -30,7 +27,7 @@ import com.sjm.debatecoach.ui.TopicAdapter;
 import java.util.List;
 
 /**
- * 首页（v0.1）：辩题库浏览、分类筛选、搜索、添加 / 删除自定义辩题；其余模块从右上角菜单进入。
+ * 首页：辩题库浏览、分类筛选、搜索、添加 / 删除自定义辩题；点一个辩题进入「开始辩论」。
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -61,7 +58,10 @@ public class MainActivity extends AppCompatActivity {
         adapter = new TopicAdapter(new TopicAdapter.Listener() {
             @Override
             public void onTopicClick(Topic topic) {
-                showTopicDialog(topic);
+                Intent i = new Intent(MainActivity.this, NewDebateActivity.class);
+                i.putExtra(NewDebateActivity.EXTRA_TOPIC, topic.title);
+                i.putExtra(NewDebateActivity.EXTRA_CATEGORY, topic.category);
+                startActivity(i);
             }
 
             @Override
@@ -156,22 +156,6 @@ public class MainActivity extends AppCompatActivity {
         }
         adapter.setData(list);
         emptyView.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
-    }
-
-    /** v0.1 点辩题先看详情与背景提示，可复制辩题。 */
-    private void showTopicDialog(Topic t) {
-        String msg = (t.hint == null || t.hint.isEmpty() ? "" : t.hint + "\n\n") + "类别：" + t.category
-                + (t.builtin ? "" : "\n来源：我添加的辩题");
-        new AlertDialog.Builder(this)
-                .setTitle(t.title)
-                .setMessage(msg)
-                .setPositiveButton(R.string.topic_copy, (d, w) -> {
-                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                    cm.setPrimaryClip(ClipData.newPlainText("topic", t.title));
-                    Toast.makeText(this, R.string.topic_copied, Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
     }
 
     private void confirmDeleteTopic(Topic t) {
